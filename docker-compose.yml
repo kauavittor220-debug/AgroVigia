@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: agrosentinela-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agrosentinela
+      POSTGRES_PASSWORD: agrosentinela
+      POSTGRES_DB: agrosentinela
+    ports:
+      - "5433:5432"
+    volumes:
+      - agrosentinela_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agrosentinela"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  agrosentinela_pgdata:

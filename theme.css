@@ -1,0 +1,89 @@
+import axios from "axios";
+
+export const api = axios.create({
+  baseURL: "/api",
+});
+
+export type FarmStatus = "SAUDAVEL" | "ATENCAO" | "CRITICO";
+
+export interface FarmSummary {
+  id: string;
+  name: string;
+  producerName: string;
+  culture: string;
+  areaHectares: number;
+  latitude: number;
+  longitude: number;
+  status: FarmStatus;
+  sensorCount: number;
+  openAlerts: number;
+  createdAt: string;
+}
+
+export interface SensorReading {
+  id: string;
+  sensorId: string;
+  value: number;
+  timestamp: string;
+}
+
+export interface Sensor {
+  id: string;
+  type: string;
+  label: string;
+  unit: string;
+  farmId: string;
+  readings: SensorReading[];
+}
+
+export interface FarmDetail extends Omit<FarmSummary, "sensorCount" | "openAlerts"> {
+  sensors: Sensor[];
+  alerts: Alert[];
+}
+
+export interface Alert {
+  id: string;
+  farmId: string;
+  level: "INFO" | "ATENCAO" | "CRITICO";
+  message: string;
+  resolved: boolean;
+  createdAt: string;
+  farm?: { name: string };
+}
+
+export interface DashboardSummary {
+  totalFarms: number;
+  totalArea: number;
+  statusCounts: Record<FarmStatus, number>;
+  healthyPct: number;
+  avgSoilMoisture: number | null;
+  avgTemperature: number | null;
+  openAlerts: number;
+  grid: { id: string; name: string; status: FarmStatus; culture: string }[];
+}
+
+export const fetchDashboardSummary = () =>
+  api.get<DashboardSummary>("/dashboard/summary").then((r) => r.data);
+
+export const fetchTimeseries = (type: string) =>
+  api
+    .get<{ index: number; timestamp: string; value: number | null }[]>("/dashboard/timeseries", {
+      params: { type },
+    })
+    .then((r) => r.data);
+
+export const fetchFarms = () => api.get<FarmSummary[]>("/farms").then((r) => r.data);
+
+export const fetchFarm = (id: string) => api.get<FarmDetail>(`/farms/${id}`).then((r) => r.data);
+
+export const createFarm = (data: Partial<FarmSummary>) =>
+  api.post<FarmSummary>("/farms", data).then((r) => r.data);
+
+export const deleteFarm = (id: string) => api.delete(`/farms/${id}`);
+
+export const fetchAlerts = (resolved?: boolean) =>
+  api
+    .get<Alert[]>("/alerts", { params: resolved != null ? { resolved } : {} })
+    .then((r) => r.data);
+
+export const resolveAlert = (id: string) => api.patch<Alert>(`/alerts/${id}/resolve`);

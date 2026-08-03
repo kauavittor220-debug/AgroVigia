@@ -1,0 +1,97 @@
+.back-link {
+  display: inline-block;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.back-link:hover {
+  color: var(--accent-wheat);
+}
+
+.sensor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.sensor-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.sensor-value {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--accent-teal);
+}
+
+.alert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alert-item {
+  display: grid;
+  grid-template-columns: 90px 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.alert-item-INFO {
+  background: rgba(79, 154, 128, 0.08);
+}
+
+.alert-item-ATENCAO {
+  background: rgba(214, 163, 57, 0.1);
+}
+
+.alert-item-CRITICO {
+  background: rgba(168, 58, 50, 0.12);
+}
+
+.alert-level {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.alert-item-INFO .alert-level {
+  color: var(--accent-teal);
+}
+.alert-item-ATENCAO .alert-level {
+  color: var(--accent-wheat);
+}
+.alert-item-CRITICO .alert-level {
+  color: #e28b81;
+}
+
+.alert-time {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.alert-resolved {
+  font-size: 10px;
+  color: var(--text-muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+@media (max-width: 700px) {
+  .alert-item {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

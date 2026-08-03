@@ -1,0 +1,81 @@
+:root {
+  /* Cor: paleta terra + sentinela de campo */
+  --bg-deep: #101d16;       /* verde-solo profundo, quase preto mas vivo */
+  --bg-panel: #172719;      /* painel/cartão */
+  --bg-panel-raised: #1e3122; /* hover / painel elevado */
+  --line: #2b4030;          /* divisores sutis */
+
+  --text-primary: #eee7d6;  /* pergaminho/palha claro */
+  --text-muted: #93a693;    /* verde-acinzentado para texto secundário */
+
+  --accent-wheat: #d6a339;  /* trigo/colheita - identidade principal */
+  --accent-teal: #4f9a80;   /* broto/leitura de sensor saudável */
+  --accent-clay: #c8623a;   /* alerta - solo argiloso, usado com moderação */
+  --accent-red: #a83a32;    /* crítico */
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "IBM Plex Sans", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+a {
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
