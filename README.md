@@ -1,4 +1,4 @@
-# AGROSENTINELA — MVP
+# Agrovigia — MVP
 
 Plataforma de monitoramento agrícola: dashboard de fazendas, sensores simulados
 (umidade do solo, temperatura, chuva, pH, nível de água) e alertas automáticos
